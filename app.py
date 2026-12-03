@@ -252,5 +252,6 @@ def start_background_loop():
     loop.run_until_complete(runner())
 
 if __name__ == '__main__':
-    threading.Thread(target=start_background_loop, daemon=True).start()
-    app.run(host='0.0.0.0', port=5000, debug=False, threaded=True)
+    # ... aapka background thread code waise hi rahe
+    port = int(os.environ.get("PORT", 5000)) # $PORT read karein
+    app.run(host='0.0.0.0', port=port, debug=False, threaded=True)
